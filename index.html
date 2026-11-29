@@ -1,99 +1,146 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<title>Kiibohds!</title>
-	<link href='https://fonts.googleapis.com/css?family=Source+Sans+Pro' rel='stylesheet' type='text/css'>
-	<link rel="icon" type="image/png" href="favicon64.png"/>
-	<style>
-		body {
-			margin:0;
-			padding:0;
-			font-family: 'Source Sans Pro', serif;
-			font-size: 32px;
-			background-color: #252525;
-		}
-		p {
-			text-indent:200px;
-			color:#ffffff;
-			font-size: 42px;
-		}
-		DT {
-			text-indent:200px;
-			color:#ffffff;
-		}
-		.last-updated { font-size: 20px; color: #d2d2d2; }
-		a:link    {color:#589cbd; text-decoration:none;}
-		a:visited {color:#e8ae5a; text-decoration:none;}
-		a:hover   {color:#5fae5a;}
-		a:active  {color:#5fae5a;}
-	</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Keyboard measurements, meetups, and projects by Jacob Alexander (HaaTa).">
+  <title>Kiibohds! — Jacob Alexander (HaaTa)</title>
+  <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon64.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #252525;
+      --surface: #2d2d2d;
+      --border: #535353;
+      --muted: #d2d2d2;
+      --link: #81bbd7;
+      --visited: #e8ae5a;
+      --active: #92c88c;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: #f6f6f6; font: 1.125rem/1.55 "Source Sans Pro", system-ui, sans-serif; }
+    .page { max-width: 69rem; margin: auto; padding: clamp(1.25rem, 5vw, 4rem); }
+    .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem; align-items: center; }
+    .hero img { width: min(100%, 24rem); height: auto; margin-inline: auto; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(2.15rem, 5vw, 3.25rem); line-height: 1.05; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.12rem; }
+    h1 + p, h2 + p, p + p { margin-top: .5rem; }
+    a { color: var(--link); text-underline-offset: .16em; }
+    a:visited { color: var(--visited); }
+    a:hover { color: var(--active); }
+    a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+    .jump-links { margin: 1.5rem 0 1rem; }
+    .inline-links, .features { list-style: none; padding: 0; }
+    .inline-links { display: flex; flex-wrap: wrap; column-gap: 1.25rem; row-gap: .35rem; margin: .65rem 0 0; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .8rem; margin: 1rem 0 0; }
+    .features a { display: block; height: 100%; padding: .9rem 1rem; border: 1px solid var(--border); border-radius: .45rem; background: var(--surface); text-decoration: none; }
+    .features a:hover { border-color: var(--active); }
+    .features strong, .features span { display: block; }
+    .features strong { font-size: 1.18rem; }
+    .features span { color: var(--muted); margin-top: .15rem; }
+    .sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1.5rem 2.5rem; margin-top: 2rem; }
+    .sections section, footer { padding-top: 1rem; border-top: 1px solid var(--border); }
+    .sections section + section { margin-top: 1.25rem; }
+    .sections h3 { margin-top: .75rem; }
+    .sections ul, footer ul { margin: .45rem 0 0; padding-left: 1.35rem; }
+    li + li { margin-top: .25rem; }
+    .inline-links li, .features li { margin-top: 0; }
+    footer { margin-top: 2rem; }
+    .last-updated { margin-top: 1rem; color: var(--muted); font-size: 1rem; }
+  </style>
 </head>
-
 <body>
-<table style="margin: 0px auto;">
-	<tr>
-		<td><img src="logo.svg" alt=":S"></td>
-	</tr>
-	<tr>
-		<td>
-			<p>HaaTa's adventures in keyboards!</p>
-			<p><a href="media.html">Media Appearances</a></p>
-<p><a href="meetups.html">Keyboard Meetups</a></p>
-			<DL>
-				<DT>Images and Videos</DT>
-				<DT><a href="http://www.flickr.com/photos/triplehaata/collections/72157635417889224/">Flickr</a> (includes G+ Photos)</DT>
-				<DT><a href="http://haata.imgur.com/all">Imgur</a></DT>
-				<DT><a href="http://www.youtube.com/user/triplehaata">YouTube</a></DT>
-				<DD></DD>
-			</DL>
-			<DL>
-				<DT>Old Projects</DT>
-				<DT><a href="https://kiibohd.github.io/force-curves/">Force Curves</a></DT>
-				<DT><a href="https://github.com/kiibohd">GitHub</a></DT>
-				<DT><a href="https://kiibohd.github.io/wiki/#/">Wiki</a></DT>
-				<DT><a href="https://github.com/kiibohd/kll">KLL - Keyboard Layout Language Spec</a></DT>
-				<DT><a href="https://patents.google.com/patent/US10102987B1/en">Halo switch slider patent (US 10,102,987)</a></DT>
-				<DT><a href="https://github.com/kiibohd/configurator/">KLL Web Configurator</a> - <a href="http://configurator.input.club/latest">latest</a></DT>
-				<DT><a href="https://github.com/kiibohd/controller/">Old C-Based Firmware and Bootloader</a></DT>
-				<DT><a href="https://github.com/kiibohd/kiibohd-firmware">Rust-Based Firmware</a></DT>
-				<DT><a href="https://github.com/kiibohd/kiibohd-core">Rust Firmware Libraries</a></DT>
-				<DT><a href="https://github.com/hid-io/">HID-IO</a></DT>
-				<DT><a href="https://drive.google.com/drive/folders/0B4Wyz4bY7XjLOUZGRnhWcldLMUE?resourcekey=0-D-cEdU_mOvGDRrh1QUk7_Q&usp=sharing">Kiibohd Presentations</a></DT>
-				<DT><a href="https://drive.google.com/drive/folders/0B4Wyz4bY7XjLbFJ2R21xWlhWYTQ?resourcekey=0-5pK0Wm7W4kjfQNXVFEG9nA&usp=sharing">Scanned Documents</a></DT>
-				<DD></DD>
-			</DL>
-			<p>The <a href="http://deskthority.net/wiki/Main_Page">DT Wiki</a> needs "your" help!</p>
-			<p><a href="https://telcontar.net/KBK/">Telcontar’s keyboard reference</a> — switch designs, manufacturers, and history.</p>
-			<DL>
-				<DT>Contact Info</DT>
-				<DT><a href="https://www.keebtalk.com/u/haata">KeebTalk</a></DT>
-				<DT><a href="http://deskthority.net/haata-u71/">Deskthority</a></DT>
-				<DT><a href="http://geekhack.org/index.php?action=profile;u=2561">GeekHack</a></DT>
-				<DT><a href="https://discord.gg/q9a66QdZM6">Input Club Discord</a></DT>
-				<DT><a href="http://www.reddit.com/user/triplehaata/">Reddit</a></DT>
-				<DT><a href="https://www.linkedin.com/in/jalexan">LinkedIn</a></DT>
-				<DT><a href="https://twitter.com/kiibohd">Twitter</a></DT>
-				<DD></DD>
-			</DL>
-			<DL>
-				<DT>I rarely post anywhere anymore.</DT>
-				<DT>PM/DM me if you want me to comment/respond.</DT>
-				<DD></DD>
-			</DL>
-			<footer>
-				<DL>
-					<DT>Archived Sites</DT>
-					<DT><a href="https://kono.store/">Kono Store</a> · <a href="https://web.archive.org/web/20230622043806/https://kono.store/">Wayback Machine</a></DT>
-					<DT><a href="https://input.club/">Input Club</a> · <a href="https://web.archive.org/web/20220602181707/https://input.club/">Wayback Machine</a></DT>
-					<DD></DD>
-				</DL>
-				<p class="last-updated">Last updated <a href="https://github.com/haata/haata.github.io/commit/__PAGE_COMMIT__"><time datetime="__PAGE_DATE__">__PAGE_DATE__</time></a></p>
-			</footer>
-		</td>
-	</tr>
-</table>
+<div class="page">
+  <header class="hero">
+    <div>
+      <h1>Jacob Alexander (HaaTa)</h1>
+      <p>HaaTa’s adventures in keyboards!</p>
+    </div>
+    <img src="logo.svg" alt="Kiibohds!" width="1060" height="330">
+  </header>
 
+  <nav class="jump-links" aria-label="On this page">
+    <ul class="inline-links">
+      <li><a href="#projects">Old projects</a></li>
+      <li><a href="#resources">Keyboard resources</a></li>
+      <li><a href="#photos">Photos and videos</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <ul class="features">
+      <li><a href="https://kiibohd.github.io/force-curves/"><strong>Force curves</strong><span>Explore historical switch measurements and original gauge recordings.</span></a></li>
+      <li><a href="meetups.html"><strong>Keyboard meetups</strong><span>Browse event dates, photos, and talks from the Kiibohd series and other meetups.</span></a></li>
+      <li><a href="media.html"><strong>Media appearances</strong><span>Find interviews, videos, podcasts, and articles featuring HaaTa.</span></a></li>
+    </ul>
+
+    <div class="sections">
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Old projects</h2>
+        <h3>Firmware and configuration</h3>
+        <ul>
+          <li><a href="https://github.com/kiibohd/kll">Keyboard Layout Language specification</a></li>
+          <li><a href="https://github.com/kiibohd/configurator/">KLL Web Configurator source</a> · <a href="http://configurator.input.club/latest">Hosted configurator</a></li>
+          <li><a href="https://github.com/kiibohd/controller/">C firmware and bootloader</a></li>
+          <li><a href="https://github.com/kiibohd/kiibohd-firmware">Rust firmware</a></li>
+          <li><a href="https://github.com/kiibohd/kiibohd-core">Rust firmware libraries</a></li>
+          <li><a href="https://github.com/hid-io/">HID-IO</a></li>
+        </ul>
+        <h3>Project records</h3>
+        <ul>
+          <li><a href="https://github.com/kiibohd">Kiibohd on GitHub</a></li>
+          <li><a href="https://kiibohd.github.io/wiki/#/">Kiibohd project wiki</a></li>
+          <li><a href="https://patents.google.com/patent/US10102987B1/en">Halo switch slider patent (US 10,102,987)</a></li>
+          <li><a href="https://drive.google.com/drive/folders/0B4Wyz4bY7XjLOUZGRnhWcldLMUE?resourcekey=0-D-cEdU_mOvGDRrh1QUk7_Q&amp;usp=sharing">Kiibohd presentations</a></li>
+          <li><a href="https://drive.google.com/drive/folders/0B4Wyz4bY7XjLbFJ2R21xWlhWYTQ?resourcekey=0-5pK0Wm7W4kjfQNXVFEG9nA&amp;usp=sharing">Scanned documents</a></li>
+        </ul>
+      </section>
+
+      <div>
+        <section id="resources" aria-labelledby="resources-title">
+          <h2 id="resources-title">Keyboard resources</h2>
+          <ul>
+            <li>Switch designs, manufacturers, and history. <a href="https://telcontar.net/KBK/">Telcontar’s keyboard reference</a></li>
+            <li><a href="http://deskthority.net/wiki/Main_Page">Deskthority wiki</a></li>
+          </ul>
+        </section>
+        <section id="photos" aria-labelledby="photos-title">
+          <h2 id="photos-title">Photos and videos</h2>
+          <ul>
+            <li><a href="http://www.flickr.com/photos/triplehaata/collections/72157635417889224/">Flickr keyboard collection</a> (includes Google+ photos)</li>
+            <li><a href="http://haata.imgur.com/all">Imgur</a></li>
+            <li><a href="http://www.youtube.com/user/triplehaata">YouTube</a></li>
+          </ul>
+        </section>
+        <section id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Contact</h2>
+          <p>I rarely post publicly. Send me a direct message if you’d like a reply.</p>
+          <ul class="inline-links">
+            <li><a href="https://www.keebtalk.com/u/haata">KeebTalk</a></li>
+            <li><a href="http://deskthority.net/haata-u71/">Deskthority</a></li>
+            <li><a href="http://geekhack.org/index.php?action=profile;u=2561">Geekhack</a></li>
+            <li><a href="https://discord.gg/q9a66QdZM6">Input Club Discord</a></li>
+            <li><a href="http://www.reddit.com/user/triplehaata/">Reddit</a></li>
+            <li><a href="https://www.linkedin.com/in/jalexan">LinkedIn</a></li>
+            <li><a href="https://twitter.com/kiibohd">Twitter</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <h2>Archived sites</h2>
+    <ul>
+      <li><a href="https://kono.store/">Kono Store</a> · <a href="https://web.archive.org/web/20230622043806/https://kono.store/">Archived Kono Store</a></li>
+      <li><a href="https://input.club/">Input Club</a> · <a href="https://web.archive.org/web/20220602181707/https://input.club/">Archived Input Club</a></li>
+    </ul>
+    <p class="last-updated">Last updated <a href="https://github.com/haata/haata.github.io/commit/__PAGE_COMMIT__"><time datetime="__PAGE_DATE__">__PAGE_DATE__</time></a></p>
+  </footer>
+</div>
 </body>
 </html>
-
