@@ -30,14 +30,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
       - name: Setup Pages
-        uses: actions/configure-pages@v3
+        uses: actions/configure-pages@v5
+      - name: Stamp homepage with the deployed commit date
+        run: |
+          page_commit=$(git show -s --format=%H HEAD)
+          page_date=$(git show -s --format=%cs HEAD)
+          grep -q '__PAGE_COMMIT__' index.html
+          grep -q '__PAGE_DATE__' index.html
+          sed -i "s/__PAGE_COMMIT__/$page_commit/g; s/__PAGE_DATE__/$page_date/g" index.html
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v2
+        uses: actions/upload-pages-artifact@v4
         with:
           # Upload entire repository
           path: '.'
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v2
+        uses: actions/deploy-pages@v4
